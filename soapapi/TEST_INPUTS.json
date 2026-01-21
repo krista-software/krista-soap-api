@@ -1,0 +1,447 @@
+{
+  "SOAP API Extension - Test Inputs for All Catalog Requests": {
+    "description": "Comprehensive test inputs for all catalog requests in the SOAP API extension",
+    "test_endpoint": "https://jsonplaceholder.typicode.com",
+    "soap_test_endpoint": "https://www.dataaccess.com/webservicesserver/NumberConversion.wso",
+    "note": "Replace URLs with your actual SOAP endpoints for real testing"
+  },
+
+  "READ_OPERATIONS": {
+    "1_Get": {
+      "catalog_request": "Get",
+      "area": "Read",
+      "description": "Simple GET request without filters or headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1"
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": [
+          {
+            "id": 1,
+            "title": "Sample Post",
+            "body": "Sample content"
+          }
+        ]
+      }
+    },
+
+    "2_GetWithFilters": {
+      "catalog_request": "GetWithFilters",
+      "area": "Read",
+      "description": "GET request with query parameters/filters",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts",
+        "QueryParameters": [
+          {"key": "userId", "value": "1"},
+          {"key": "_limit", "value": "5"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    },
+
+    "3_GetWithHeaders": {
+      "catalog_request": "Get With Headers",
+      "area": "Read",
+      "description": "GET request with custom headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1",
+        "Headers": [
+          {"key": "Accept", "value": "application/json"},
+          {"key": "User-Agent", "value": "Krista-SOAP-Extension/1.0"},
+          {"key": "X-Custom-Header", "value": "test-value"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    },
+
+    "4_GetWithFiltersAndHeaders": {
+      "catalog_request": "Get With Filters and Headers",
+      "area": "Read",
+      "description": "GET request with both filters and headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts",
+        "Filters": [
+          {"key": "userId", "value": "1"},
+          {"key": "_limit", "value": "3"}
+        ],
+        "Headers": [
+          {"key": "Accept", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer test-token-123"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    },
+
+    "5_GetResponseAsFile": {
+      "catalog_request": "Get Response as a file",
+      "area": "Read",
+      "description": "GET request that saves response as a file",
+      "input": {
+        "Url": "https://jsonplaceholder.typicode.com/posts",
+        "File Name": "posts_export.json",
+        "File Type": "json"
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response File": {
+          "name": "posts_export.json",
+          "size": "bytes"
+        }
+      }
+    }
+  },
+
+  "WRITE_OPERATIONS": {
+    "6_Post": {
+      "catalog_request": "Post",
+      "area": "Write",
+      "description": "Simple POST request",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts",
+        "Payload": {
+          "key": "json",
+          "value": "{\"title\": \"Test Post\", \"body\": \"This is a test post\", \"userId\": 1}",
+          "file": null
+        }
+      },
+      "soap_example": {
+        "URL": "https://www.dataaccess.com/webservicesserver/NumberConversion.wso",
+        "Payload": {
+          "key": "xml",
+          "value": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><NumberToWords xmlns=\"http://www.dataaccess.com/webservicesserver/\"><ubiNum>500</ubiNum></NumberToWords></soap:Body></soap:Envelope>",
+          "file": null
+        }
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 201
+        },
+        "Response": []
+      }
+    },
+
+    "7_PostWithFilter": {
+      "catalog_request": "Post With Filter",
+      "area": "Write",
+      "description": "POST request with query parameters",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts",
+        "Payload": {
+          "key": "json",
+          "value": "{\"title\": \"Filtered Post\", \"body\": \"Post with filters\", \"userId\": 1}",
+          "file": null
+        },
+        "Query Parameters": [
+          {"key": "category", "value": "test"},
+          {"key": "priority", "value": "high"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 201
+        },
+        "Response": []
+      }
+    },
+
+    "8_PostWithHeaders": {
+      "catalog_request": "Post With Headers",
+      "area": "Write",
+      "description": "POST request with custom headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts",
+        "Payload": {
+          "key": "json",
+          "value": "{\"title\": \"Post with Headers\", \"body\": \"Testing headers\", \"userId\": 1}",
+          "file": null
+        },
+        "Headers": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer abc123xyz"},
+          {"key": "X-Request-ID", "value": "req-12345"}
+        ]
+      },
+      "soap_example_with_soapaction": {
+        "URL": "https://www.dataaccess.com/webservicesserver/NumberConversion.wso",
+        "Payload": {
+          "key": "xml",
+          "value": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><NumberToWords xmlns=\"http://www.dataaccess.com/webservicesserver/\"><ubiNum>1000</ubiNum></NumberToWords></soap:Body></soap:Envelope>",
+          "file": null
+        },
+        "Headers": [
+          {"key": "Content-Type", "value": "text/xml; charset=utf-8"},
+          {"key": "SOAPAction", "value": "http://www.dataaccess.com/webservicesserver/NumberToWords"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 201
+        },
+        "Response": []
+      }
+    },
+
+    "9_PostWithFilterAndHeader": {
+      "catalog_request": "Post With Filter and Header",
+      "area": "Write",
+      "description": "POST request with both filters and headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts",
+        "Payload": {
+          "key": "json",
+          "value": "{\"title\": \"Complete Post\", \"body\": \"Post with filters and headers\", \"userId\": 1}",
+          "file": null
+        },
+        "Query Parameters": [
+          {"key": "source", "value": "api"},
+          {"key": "version", "value": "v2"}
+        ],
+        "Headers": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer token123"},
+          {"key": "X-API-Version", "value": "2.0"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 201
+        },
+        "Response": []
+      }
+    },
+
+    "10_GetPostRequestResponseAsFile": {
+      "catalog_request": "Get Post Request Response as File",
+      "area": "Write",
+      "description": "POST request that returns response as a file",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts",
+        "Payload": {
+          "key": "json",
+          "value": "{\"title\": \"Export Request\", \"body\": \"Generate report\", \"userId\": 1}",
+          "file": null
+        },
+        "Query Parameters": [
+          {"key": "format", "value": "json"}
+        ],
+        "Headers": [
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "File Name": "post_response.json",
+        "File Type": "json"
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 201
+        },
+        "Response File": {
+          "name": "post_response.json"
+        }
+      }
+    }
+  },
+
+  "UPDATE_OPERATIONS": {
+    "11_Modify": {
+      "catalog_request": "Modify",
+      "area": "Update",
+      "description": "PUT/PATCH request to update a resource",
+      "input_put": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1",
+        "Request Type": "PUT",
+        "Payload": {
+          "key": "json",
+          "value": "{\"id\": 1, \"title\": \"Updated Post\", \"body\": \"This post has been updated\", \"userId\": 1}",
+          "file": null
+        }
+      },
+      "input_patch": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1",
+        "Request Type": "PATCH",
+        "Payload": {
+          "key": "json",
+          "value": "{\"title\": \"Partially Updated Post\"}",
+          "file": null
+        }
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    },
+
+    "12_ModifyUsingHeaders": {
+      "catalog_request": "Modify Using Headers",
+      "area": "Update",
+      "description": "PUT/PATCH request with custom headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1",
+        "Request Type": "PUT",
+        "Payload": {
+          "key": "json",
+          "value": "{\"id\": 1, \"title\": \"Updated with Headers\", \"body\": \"Updated content\", \"userId\": 1}",
+          "file": null
+        },
+        "Headers": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer update-token-456"},
+          {"key": "If-Match", "value": "\"etag-12345\""}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    },
+
+    "13_ModifyUsingFiltersAndHeaders": {
+      "catalog_request": "Modify Using Filters And Headers",
+      "area": "Update",
+      "description": "PUT/PATCH request with filters and headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1",
+        "Request Type": "PATCH",
+        "Payload": {
+          "key": "json",
+          "value": "{\"title\": \"Fully Updated Post\"}",
+          "file": null
+        },
+        "Query Parameters": [
+          {"key": "notify", "value": "true"},
+          {"key": "version", "value": "2"}
+        ],
+        "Headers": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer token789"},
+          {"key": "X-Update-Source", "value": "api"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    }
+  },
+
+  "DELETE_OPERATIONS": {
+    "14_RemoveWithFilters": {
+      "catalog_request": "Remove With Filters",
+      "area": "Delete",
+      "description": "DELETE request with query parameters",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1",
+        "Query Parameters": [
+          {"key": "force", "value": "true"},
+          {"key": "cascade", "value": "false"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    },
+
+    "15_RemoveWithFiltersAndHeaders": {
+      "catalog_request": "Remove With Filters And Headers",
+      "area": "Delete",
+      "description": "DELETE request with filters and headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1",
+        "Query Parameters": [
+          {"key": "permanent", "value": "true"}
+        ],
+        "Headers": [
+          {"key": "Authorization", "value": "Bearer delete-token-999"},
+          {"key": "X-Delete-Reason", "value": "cleanup"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    },
+
+    "16_RemoveWithHeaders": {
+      "catalog_request": "Remove With Headers",
+      "area": "Delete",
+      "description": "DELETE request with custom headers",
+      "input": {
+        "URL": "https://jsonplaceholder.typicode.com/posts/1",
+        "Headers": [
+          {"key": "Authorization", "value": "Bearer delete-auth-token"},
+          {"key": "X-Confirm-Delete", "value": "yes"}
+        ]
+      },
+      "expected_output": {
+        "Response Info": {
+          "Status": "Success",
+          "HTTP Status Code": 200
+        },
+        "Response": []
+      }
+    }
+  },
+
+  "DOWNLOAD_OPERATIONS": {
+    "17_GetFileUsingDownloadURL": {
+      "catalog_request": "Get the file using download URL",
+      "area": "Download",
+      "description": "Download a file from a URL",
+      "input": {
+        "Download URL": "https://jsonplaceholder.typicode.com/posts"
+      },
+      "expected_output": {
+        "File": {
+          "name": "downloaded_file",
+          "size": "bytes"
+        }
+      }
+    }
+  }
+}
+
